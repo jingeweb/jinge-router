@@ -2,7 +2,7 @@ import { jingeVitePlugin } from 'jinge-compiler';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
-
+const __dirname = import.meta.dirname;
 const PROD = process.env.NODE_ENV === 'production';
 
 export default defineConfig({

@@ -1,6 +1,6 @@
 {
   "name": "jinge-router",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "description": "lightweight router for jinge web framework",
   "keywords": [
     "jinge",
@@ -52,22 +52,22 @@
     "test:unit": "node test/run.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
-    "@types/node": "^26.6.6",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",
     "husky": "^9.1.7",
-    "jinge": "^4.2.0",
-    "jinge-compiler": "^4.2.0",
-    "jsdom": "^30.1.3",
-    "lint-staged": "^17.6.0",
-    "oxfmt": "^0.75.0",
-    "oxlint": "^1.90.0",
-    "oxlint-tsgolint": "^7.0.2005",
+    "jinge": "^4.3.0",
+    "jinge-compiler": "^4.3.1",
+    "jsdom": "^31.0.1",
+    "lint-staged": "^17.6.3",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5"
+    "vite": "^8.4.1"
   },
   "peerDependencies": {
-    "jinge": "^4.2.0"
+    "jinge": "^4.3.0"
   },
   "lint-staged": {
     "*.{js,mjs,cjs,jsx,ts,tsx}": [
