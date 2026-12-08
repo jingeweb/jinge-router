@@ -46,14 +46,14 @@ export function registerView(router: RouterCore, view: ComponentHost, viewDeep: 
   const views = router[CORE_VIEWS];
   if (viewDeep - 1 !== views.length) throw new Error('bad view deep');
   views.push(view);
-  const matchedRoutePath = router[MATCH_ROUTE];
-  if (matchedRoutePath && matchedRoutePath.length > viewDeep - 1) {
-    const [routeType, routeDefine] = matchedRoutePath[viewDeep - 1][0];
-    if (routeType === ROUTE_TYPE_REDIRECT) throw new Error('assert-failed');
-    else if (routeType === ROUTE_TYPE_NEST) {
-      renderView(view, (routeDefine as NestRoute).component ?? RouterView);
-    } else {
-      renderView(view, (routeDefine as NormalRoute).component);
-    }
-  }
+}
+
+export function matchedView(router: RouterCore, viewDeep: number): FC | undefined {
+  const match = router[MATCH_ROUTE]?.[viewDeep - 1];
+  if (!match) return;
+  const [type, route] = match[0];
+  if (type === ROUTE_TYPE_REDIRECT) throw new Error('assert-failed');
+  return type === ROUTE_TYPE_NEST
+    ? ((route as NestRoute).component ?? RouterView)
+    : (route as NormalRoute).component;
 }

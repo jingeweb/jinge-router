@@ -1,5 +1,7 @@
 import {
-  type ComponentHost,
+  ComponentHost,
+  CONTEXT,
+  renderFunctionComponent,
   ROOT_NODES,
   addMountFn,
   addUnmountFn,
@@ -8,19 +10,28 @@ import {
 } from 'jinge';
 
 import { ROUTE_VIEW_DEEP, getRouteViewDeepContext, getRouterCoreContext } from '../core/router';
-import { deregisterView, registerView } from '../core/view';
+import { deregisterView, registerView, matchedView, renderView } from '../core/view';
 
-export function RouterView(_: unknown, host: ComponentHost) {
+export function RouterView(_: unknown, host: ComponentHost): Node[] {
   const core = getRouterCoreContext(host);
   const viewDeep = getRouteViewDeepContext(host) + 1;
   setComponentContext(host, ROUTE_VIEW_DEEP, viewDeep);
-
-  addMountFn(host, () => {
+  addUnmountFn(host, () => deregisterView(core, viewDeep));
+  if (core.renderInitialView) {
     registerView(core, host, viewDeep);
-  });
-  addUnmountFn(host, () => {
-    deregisterView(core, viewDeep);
-  });
+    const fc = matchedView(core, viewDeep);
+    if (fc) {
+      const child = new ComponentHost(host[CONTEXT]);
+      host[ROOT_NODES].push(child);
+      return renderFunctionComponent(child, fc);
+    }
+  } else {
+    addMountFn(host, () => {
+      registerView(core, host, viewDeep);
+      const fc = matchedView(core, viewDeep);
+      if (fc) renderView(host, fc);
+    });
+  }
 
   const placeholder = createComment('router-view');
   host[ROOT_NODES].push(placeholder);

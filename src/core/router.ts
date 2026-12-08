@@ -39,6 +39,8 @@ export function getRouteViewDeepContext(comp: ComponentHost) {
 
 export interface RouterOptions {
   routes: Route[];
+  /** Render matched outlets synchronously during the initial render (SSR and hydration). */
+  renderInitialView?: boolean;
   mode?: 'hash' | 'html5';
   // onBeforeEach?: GuardFn;
   // onAfterEach?: GuardFn;
@@ -55,6 +57,7 @@ export const ON_CHANGE = Symbol('onChange');
 export const MODE = Symbol('mode');
 
 export interface RouterCore {
+  renderInitialView?: boolean;
   [VM_IGNORED]: true;
   [CORE_VIEWS]: ComponentHost[];
   [BASE_HREF]: string;
@@ -66,8 +69,9 @@ export interface RouterCore {
   [MODE]: 'html5' | 'hash';
 }
 
-export function createRouter({ baseHref, routes, mode }: RouterOptions) {
+export function createRouter({ baseHref, routes, mode, renderInitialView }: RouterOptions) {
   const core: RouterCore = {
+    renderInitialView,
     [VM_IGNORED]: true,
     [CORE_VIEWS]: [],
     [BASE_HREF]: normPath(baseHref ?? '/'),
